@@ -9,7 +9,7 @@ from files import helpers
 
 CUVID_INPUT_ARGS = ["-hwaccel", "cuda", "-hwaccel_output_format", "cuda", "-c:v", "h264_cuvid"]
 
-GPU_IMAGE = "ghcr.io/dcwestra/mediacms-gpu"
+GPU_IMAGE = "ghcr.io/dmurphynj/mediacms-gpu"
 COMPOSE_FILES = [
     "docker-compose.yaml",
     "docker-compose/docker-compose-http-proxy.yaml",

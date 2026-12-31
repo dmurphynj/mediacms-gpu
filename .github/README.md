@@ -25,8 +25,7 @@ Everything else is upstream MediaCMS, kept up to date automatically (see [Stayin
 
 | Registry | Image |
 |---|---|
-| GitHub Container Registry | `ghcr.io/dcwestra/mediacms-gpu` |
-| Docker Hub | `dcwestra/mediacms-gpu` |
+| GitHub Container Registry | `ghcr.io/dmurphynj/mediacms-gpu` |
 
 | Tag | Contents |
 |---|---|
@@ -44,7 +43,7 @@ Then follow upstream's [Docker installation docs](/docs/admins_docs.md). The com
 repository already use the GPU image:
 
 ```sh
-git clone https://github.com/dcwestra/mediacms-gpu.git
+git clone https://github.com/dmurphynj/mediacms-gpu.git
 cd mediacms-gpu
 docker compose up -d
 ```
@@ -64,7 +63,7 @@ With your own compose file, use this image and put `celery_worker`, which runs t
 
 ```yaml
   celery_worker:
-    image: ghcr.io/dcwestra/mediacms-gpu:latest
+    image: ghcr.io/dmurphynj/mediacms-gpu:latest
     runtime: nvidia
     environment:
       NVIDIA_VISIBLE_DEVICES: all
@@ -146,3 +145,10 @@ and merges it into the `gpu` branch:
 ## License
 
 AGPL-3.0, the same as [MediaCMS](/LICENSE.txt).
+
+## Acknowledgments
+
+This repository is based on the GPU acceleration work
+by [dcwestra](https://github.com/dcwestra/mediacms-gpu)
+and the upstream [MediaCMS](https://github.com/mediacms-io/mediacms)
+project.

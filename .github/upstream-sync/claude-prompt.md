@@ -30,7 +30,7 @@ They are listed in `.github/README.md` ("How it differs from MediaCMS") and pinn
 - `deploy/docker/entrypoint.sh`: the `/dev/dri/renderD*` loop that adds `www-data` to the group owning
   the render node. Celery runs as `www-data` under supervisord, which drops docker's `group_add`.
 - Compose files (`docker-compose.yaml`, `docker-compose.full.yaml`, `docker-compose-dev.yaml`,
-  `docker-compose/*.yaml`): services use `ghcr.io/dcwestra/mediacms-gpu:latest` (`:full` in
+  `docker-compose/*.yaml`): services use `ghcr.io/dmurphynj/mediacms-gpu:latest` (`:full` in
   `docker-compose.full.yaml`) instead of `mediacms/mediacms`; the dev files keep their local build
   images. Every `celery_worker` has `runtime: nvidia` and `NVIDIA_VISIBLE_DEVICES: all` /
   `NVIDIA_DRIVER_CAPABILITIES: all`. Any compose file upstream adds needs the same treatment.

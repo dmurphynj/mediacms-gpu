@@ -2,7 +2,7 @@ version: "3"
 
 services:
   migrations:
-    image: ghcr.io/dcwestra/mediacms-gpu:latest
+    image: ghcr.io/dmurphynj/mediacms-gpu:latest
     volumes:
       - ./:/home/mediacms.io/mediacms/
     environment:
@@ -22,7 +22,7 @@ services:
       db:
         condition: service_healthy
   web:
-    image: ghcr.io/dcwestra/mediacms-gpu:latest
+    image: ghcr.io/dmurphynj/mediacms-gpu:latest
     deploy:
       replicas: 1
     ports:
@@ -37,7 +37,7 @@ services:
     depends_on:
       - migrations
   celery_beat:
-    image: ghcr.io/dcwestra/mediacms-gpu:latest
+    image: ghcr.io/dmurphynj/mediacms-gpu:latest
     volumes:
       - ./:/home/mediacms.io/mediacms/
     environment:
@@ -49,7 +49,7 @@ services:
     depends_on:
       - redis
   celery_worker:
-    image: ghcr.io/dcwestra/mediacms-gpu:latest
+    image: ghcr.io/dmurphynj/mediacms-gpu:latest
     runtime: nvidia
     deploy:
       replicas: 1
