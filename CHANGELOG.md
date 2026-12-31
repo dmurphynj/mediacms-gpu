@@ -1,5 +1,93 @@
 # Changelog
 
+## [9.10.3](https://github.com/mediacms-io/mediacms/compare/v9.10.2...v9.10.3) (2026-12-24)
+
+### Bug Fixes
+
+* harden URL handling in the Moodle embed dialog ([#1683](https://github.com/mediacms-io/mediacms/issues/1683)) ([cd323c0](https://github.com/mediacms-io/mediacms/commit/cd323c0be978eb1ff5dc64d5b6942f5630f7f061))
+
+## [9.10.2](https://github.com/mediacms-io/mediacms/compare/v9.10.1...v9.10.2) (2026-12-17)
+
+### Bug Fixes
+
+* improve and complete Japanese translations ([#1680](https://github.com/mediacms-io/mediacms/issues/1680)) ([31acf85](https://github.com/mediacms-io/mediacms/commit/31acf8565c28e3735f4686afa9124efb0dc94e18))
+
+## [9.10.1](https://github.com/mediacms-io/mediacms/compare/v9.10.0...v9.10.1) (2026-12-09)
+
+### Bug Fixes
+
+* 9 dec 2026 fixes ([#1676](https://github.com/mediacms-io/mediacms/issues/1676)) ([67d7d7e](https://github.com/mediacms-io/mediacms/commit/67d7d7e104d0ea667bd215f1fd22a86b84ac189d))
+
+## [9.10.0](https://github.com/mediacms-io/mediacms/compare/v9.9.4...v9.10.0) (2026-12-09)
+
+### Features
+
+* add 2.5x and 3x video playback speeds ([#1671](https://github.com/mediacms-io/mediacms/issues/1671)) ([5c23bed](https://github.com/mediacms-io/mediacms/commit/5c23bedfabda6148184a6e8bf102306eb94db514))
+
+## [9.9.4](https://github.com/mediacms-io/mediacms/compare/v9.9.3...v9.9.4) (2026-12-09)
+
+### Bug Fixes
+
+* 9 dec 2026 fixes ([#1674](https://github.com/mediacms-io/mediacms/issues/1674)) ([0019217](https://github.com/mediacms-io/mediacms/commit/001921749a99088a28e9f8eaffa98b98187d1956))
+
+## [9.9.3](https://github.com/mediacms-io/mediacms/compare/v9.9.2...v9.9.3) (2026-12-05)
+
+### Bug Fixes
+
+* default LOGLEVEL to WARNING so app warnings stay in docker logs ([#1665](https://github.com/mediacms-io/mediacms/issues/1665)) ([6fd2b75](https://github.com/mediacms-io/mediacms/commit/6fd2b7544018a543356d6e3ee07a03229f6fe201))
+
+## [9.9.2](https://github.com/mediacms-io/mediacms/compare/v9.9.1...v9.9.2) (2026-12-05)
+
+### Bug Fixes
+
+* configurable logging levels ([#1648](https://github.com/mediacms-io/mediacms/issues/1648)) ([5c0c513](https://github.com/mediacms-io/mediacms/commit/5c0c51302923e9c00ac258353ea61d1bc9bfe04c))
+
+## [9.9.1](https://github.com/mediacms-io/mediacms/compare/v9.9.0...v9.9.1) (2026-12-04)
+
+### Bug Fixes
+
+* show relative dates without a stray leading number in more languages ([#1663](https://github.com/mediacms-io/mediacms/issues/1663)) ([e142ff0](https://github.com/mediacms-io/mediacms/commit/e142ff0285f413295017c5fe9fded6693df2182a))
+
+## [9.9.0](https://github.com/mediacms-io/mediacms/compare/v9.8.8...v9.9.0) (2026-12-04)
+
+### Features
+
+* proxy-aware client IP ([#1647](https://github.com/mediacms-io/mediacms/issues/1647)) ([bf1872e](https://github.com/mediacms-io/mediacms/commit/bf1872e8c8e641ba60b345285d82c81c8c854101))
+
+## [9.8.8](https://github.com/mediacms-io/mediacms/compare/v9.8.7...v9.8.8) (2026-12-03)
+
+### Bug Fixes
+
+* show German relative dates without a stray leading number ([#1662](https://github.com/mediacms-io/mediacms/issues/1662)) ([4b18f71](https://github.com/mediacms-io/mediacms/commit/4b18f71d91efc2fd1707041bcd8d58bc6dce70bb))
+
+## [9.8.7](https://github.com/mediacms-io/mediacms/compare/v9.8.6...v9.8.7) (2026-12-03)
+
+### Bug Fixes
+
+* show a labeled delete button on the owner's playlist page ([#1650](https://github.com/mediacms-io/mediacms/issues/1650)) ([73599c9](https://github.com/mediacms-io/mediacms/commit/73599c9d9b96d4e03eabd6b1332a7900005bc557))
+
+## [9.8.6](https://github.com/mediacms-io/mediacms/compare/v9.8.5...v9.8.6) (2026-12-03)
+
+### Bug Fixes
+
+* **settings:** respect an overridden LOGS_DIR ([#1629](https://github.com/mediacms-io/mediacms/issues/1629)) ([5747d1a](https://github.com/mediacms-io/mediacms/commit/5747d1a15165cd59f09de5510dae32b94800fdee)), closes [#94](https://github.com/mediacms-io/mediacms/issues/94)
+
+## [9.8.5](https://github.com/mediacms-io/mediacms/compare/v9.8.4...v9.8.5) (2026-12-03)
+
+### Bug Fixes
+
+* [1/5] guard templates against missing media and user attributes ([#1646](https://github.com/mediacms-io/mediacms/issues/1646)) ([4b7b585](https://github.com/mediacms-io/mediacms/commit/4b7b5855ed42a024fd862b1eae60c401ae433523))
+
+## [9.8.4](https://github.com/mediacms-io/mediacms/compare/v9.8.3...v9.8.4) (2026-12-03)
+
+### Bug Fixes
+
+* compute the user media count instead of storing it ([#1651](https://github.com/mediacms-io/mediacms/issues/1651)) ([eb83f4f](https://github.com/mediacms-io/mediacms/commit/eb83f4ffc6aa2cc8aadb268a902cb76ccef3b772))
+
+### Documentation
+
+* add review-derived rules to AGENTS.md ([#1660](https://github.com/mediacms-io/mediacms/issues/1660)) ([b0eb7a6](https://github.com/mediacms-io/mediacms/commit/b0eb7a6970928b21120e6176ad8b91fff2676e16))
+
 ## [9.8.3](https://github.com/mediacms-io/mediacms/compare/v9.8.2...v9.8.3) (2026-12-02)
 
 ### Bug Fixes

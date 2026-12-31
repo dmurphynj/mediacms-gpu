@@ -389,33 +389,40 @@ FILE_UPLOAD_HANDLERS = [
 LOGS_DIR = os.path.join(BASE_DIR, "logs")
 
 error_filename = os.path.join(LOGS_DIR, "debug.log")
-if not os.path.exists(LOGS_DIR):
-    try:
-        os.mkdir(LOGS_DIR)
-    except PermissionError:
-        pass
+_default_error_filename = error_filename
 
-if not os.path.isfile(error_filename):
-    open(error_filename, 'a').close()
+LOGLEVEL = os.environ.get("LOGLEVEL", "WARNING").upper()
 
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
+    "formatters": {
+        "verbose": {
+            "format": "{levelname} {asctime} {name} {funcName}:{lineno} {message}",
+            "style": "{",
+        },
+    },
     "handlers": {
         "file": {
             "level": "ERROR",
             "class": "logging.FileHandler",
             "filename": error_filename,
+            "formatter": "verbose",
+        },
+        "console": {
+            "level": LOGLEVEL,
+            "class": "logging.StreamHandler",
+            "formatter": "verbose",
         },
     },
-    "loggers": {
-        "django": {
-            "handlers": ["file"],
-            "level": "ERROR",
-            "propagate": True,
-        },
+    "root": {
+        "handlers": ["file", "console"],
+        "level": LOGLEVEL,
     },
+    # replaces Django's default handlers, so its records are not printed twice
+    "loggers": {"django": {"handlers": []}},
 }
+_default_logging = LOGGING
 
 DATABASES = {
     "default": {
@@ -641,6 +648,9 @@ WHISPER_MODEL = "base"
 # show a custom text in the sidebar footer, otherwise the default will be shown if this is empty
 SIDEBAR_FOOTER_TEXT = ""
 
+# IPs or networks of the reverse proxies in front of MediaCMS, X-Forwarded-For is trusted only from them
+TRUSTED_PROXIES = []
+
 try:
     # keep a local_settings.py file for local overrides
     from .local_settings import *  # noqa
@@ -678,6 +688,25 @@ try:
 except ImportError:
     pass
 
+
+# resolved after local_settings.py so an overridden LOGS_DIR is respected
+error_filename = os.path.join(LOGS_DIR, "debug.log")
+_file_handler = LOGGING.get("handlers", {}).get("file")
+if _file_handler and _file_handler.get("filename") == _default_error_filename:
+    _file_handler["filename"] = error_filename
+
+try:
+    os.makedirs(LOGS_DIR, exist_ok=True)
+    if not os.path.isfile(error_filename):
+        open(error_filename, 'a').close()
+except OSError:
+    pass
+
+
+if LOGGING is _default_logging:
+    LOGLEVEL = LOGLEVEL.upper()
+    LOGGING["handlers"]["console"]["level"] = LOGLEVEL
+    LOGGING["root"]["level"] = LOGLEVEL
 
 if GLOBAL_LOGIN_REQUIRED:
     auth_index = MIDDLEWARE.index("django.contrib.auth.middleware.AuthenticationMiddleware")

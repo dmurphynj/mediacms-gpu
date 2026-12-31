@@ -8,6 +8,7 @@ from rest_framework.test import APIClient
 from files.models import Media
 from files.tests import create_account, create_media, fixture_path
 from users.models import Channel, User
+from users.serializers import UserSerializer
 
 PASSWORD = "api_pass_9876"
 STRONG_PASSWORD = "Zq8!wvLm3#pT"
@@ -49,6 +50,26 @@ class UserListApiTest(TestCase):
         self.assertTrue(entry["url"].endswith(f"/user/{self.alice.username}/"))
         self.assertTrue(entry["api_url"].endswith(f"/api/v1/users/{self.alice.username}"))
         self.assertNotIn("email", entry)
+
+    def entry_for(self, user, viewer=None):
+        if viewer:
+            self.client.force_authenticate(viewer)
+        with mock.patch.object(UserSerializer.Meta, "fields", UserSerializer.Meta.fields + ["email"]):
+            results = self.client.get("/api/v1/users").json()["results"]
+        return next(u for u in results if u["username"] == user.username)
+
+    def test_roles_and_emails_are_hidden_from_anonymous_and_regular_users(self):
+        for viewer in (None, self.bob):
+            entry = self.entry_for(self.editor, viewer)
+            for field in ("advancedUser", "is_editor", "is_manager", "email_is_verified", "email"):
+                self.assertNotIn(field, entry)
+            self.assertEqual(entry["username"], self.editor.username)
+
+    def test_editors_still_see_roles_and_emails(self):
+        entry = self.entry_for(self.editor, self.editor)
+        self.assertTrue(entry["is_editor"])
+        self.assertFalse(entry["is_manager"])
+        self.assertEqual(entry["email"], self.editor.email)
 
     @override_settings(ALLOW_ANONYMOUS_USER_LISTING=False)
     def test_anonymous_cannot_list_users_when_anonymous_listing_is_disabled(self):
@@ -202,6 +223,13 @@ class UserDetailApiTest(TestCase):
         self.assertNotEqual(self.owner.logo.name, "userlogos/user.jpg")
         self.assertTrue(self.owner.logo.name.endswith(".jpg"))
         self.assertEqual((self.owner.logo.width, self.owner.logo.height), (200, 200))
+
+    def test_a_logo_sent_as_a_text_field_is_ignored(self):
+        self.client.force_authenticate(self.owner)
+        response = self.client.post(self.url(self.owner), {"logo": "original/user/someone/file.png"}, format="multipart")
+        self.assertEqual(response.status_code, 201)
+        self.owner.refresh_from_db()
+        self.assertEqual(self.owner.logo.name, "userlogos/user.jpg")
 
     def test_user_cannot_edit_someone_elses_profile(self):
         self.client.force_authenticate(self.other)

@@ -1,17 +1,35 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { format } from 'timeago.js';
 import { usePopup } from '../../utils/hooks/';
 import { PageStore, MediaPageStore } from '../../utils/stores/';
 import { PageActions, MediaPageActions } from '../../utils/actions/';
 import { linksConfig, memberConfig, siteConfig } from '../../utils/contexts/';
 import { PopupMain, UserThumbnail } from '../_shared';
-import { replaceString } from '../../utils/helpers/';
+import { escapeHtml, formatTimeAgo } from '../../utils/helpers/';
 
 import { translateString } from '../../utils/helpers/';
 
 import './Comments.scss';
 import { applyDefaultProps } from '../../utils/helpers/applyDefaultProps';
 import { MentionTextarea } from './MentionTextarea';
+
+function setTimestampAnchors(text) {
+  function wrapTimestampWithAnchor(match, string) {
+    let split = match.split(':'),
+      s = 0,
+      m = 1;
+
+    while (split.length > 0) {
+      s += m * parseInt(split.pop(), 10);
+      m *= 60;
+    }
+
+    const wrapped = `<a href="#" data-timestamp="${s}" class="video-timestamp">${match}</a>`;
+    return wrapped;
+  }
+
+  const timeRegex = new RegExp('((\\d)?\\d:)?(\\d)?\\d:\\d\\d', 'g');
+  return text.replace(timeRegex, wrapTimestampWithAnchor);
+}
 
 const commentsText = {
   single: translateString('comment'),
@@ -285,7 +303,7 @@ function Comment(rawProps) {
   }, []);
 
   function parseComment(text) {
-    return { __html: text.replace(/\n/g, `<br />`) };
+    return { __html: setTimestampAnchors(escapeHtml(text)).replace(/\n/g, `<br />`) };
   }
 
   return (
@@ -301,7 +319,7 @@ function Comment(rawProps) {
                 {props.author_name}
               </a>
             </div>
-            <div className="comment-date">{replaceString(format(new Date(props.publish_date)))}</div>
+            <div className="comment-date">{formatTimeAgo(new Date(props.publish_date))}</div>
           </div>
           <div ref={commentTextRef} className={'comment-text' + (viewMoreContent ? ' show-all' : '')}>
             <div
@@ -434,32 +452,10 @@ export default function CommentsList(props) {
   function onCommentsLoad() {
     const retrievedComments = [...MediaPageStore.get('media-comments')];
 
-    retrievedComments.forEach((comment) => {
-      comment.text = setTimestampAnchors(comment.text);
-    });
-
     displayCommentsRelatedAlert(retrievedComments);
     setComments([...retrievedComments]);
   }
 
-  function setTimestampAnchors(text) {
-    function wrapTimestampWithAnchor(match, string) {
-      let split = match.split(':'),
-        s = 0,
-        m = 1;
-
-      while (split.length > 0) {
-        s += m * parseInt(split.pop(), 10);
-        m *= 60;
-      }
-
-      const wrapped = `<a href="#" data-timestamp="${s}" class="video-timestamp">${match}</a>`;
-      return wrapped;
-    }
-
-    const timeRegex = new RegExp('((\\d)?\\d:)?(\\d)?\\d:\\d\\d', 'g');
-    return text.replace(timeRegex, wrapTimestampWithAnchor);
-  }
 
 
 
