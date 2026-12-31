@@ -1,0 +1,53 @@
+name: GPU validation
+
+on:
+  push:
+    branches:
+      - 'sync/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gpu-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Build base image
+        run: |
+          docker build \
+            --progress=plain \
+            --target base \
+            -t mediacms-gpu:validation .
+
+      - name: Verify base image
+        run: |
+          bash .github/upstream-sync/verify.sh \
+            mediacms-gpu:validation
+
+      - name: Build full image
+        run: |
+          docker build \
+            --progress=plain \
+            --target full \
+            -t mediacms-gpu:validation-full .
+
+      - name: Verify full image
+        run: |
+          bash .github/upstream-sync/verify.sh \
+            mediacms-gpu:validation-full
+
+      - name: Report success
+        run: |
+          echo "Both GPU image variants passed validation." \
+            >> "$GITHUB_STEP_SUMMARY"
+
